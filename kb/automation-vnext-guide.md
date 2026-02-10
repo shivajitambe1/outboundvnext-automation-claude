@@ -1,8 +1,16 @@
-# Automation-VNext Test Framework Guide
+# Automation-VNext Framework Guide
 
 ## Overview
 
-This guide provides detailed information about the Automation-VNext test framework architecture, patterns, and best practices.
+This guide provides detailed information about the **Automation-VNext** test framework - the C# .NET-based End-to-End (E2E) testing framework for NICE CXone UI and API testing.
+
+**Repository**: `repos/Automation-VNext/`
+
+**Use this framework for**:
+- End-to-End UI testing with Selenium WebDriver
+- End-to-End API testing with RestSharp
+- Full user journey validation through CXone products
+- Cross-product integration testing (MAX, Central, etc.)
 
 ## Test Framework Architecture
 
@@ -124,6 +132,12 @@ public class LoginWorkflow
 
 ## Test Structure
 
+**IMPORTANT JIRA WORKFLOW**: When adding automated test cases, you MUST:
+1. **Create new JIRA Test case(s)** for each test scenario
+2. **Link the Test cases to the original story/ticket**
+
+This ensures proper traceability and test management in JIRA.
+
 ### Test Class Pattern
 
 ```csharp
@@ -169,6 +183,11 @@ Examples:
 - `LOGIN_VALID_CREDENTIALS_SuccessfulLogin`
 - `AGENTS_CAPACITY_UpdateMaxCapacity`
 - `REPORTS_SCHEDULED_CreateDailyReport`
+
+**JIRA Integration**:
+- Include the JIRA Test case ID in test comments or test properties
+- Link the test to the JIRA Test case for traceability
+- Update JIRA Test case status after test is automated
 
 ### Test Categories
 
@@ -298,6 +317,7 @@ Clusters are defined in `AutomationUtilities/Clusters/`:
 ## Code Review Checklist
 
 Before submitting a PR:
+- [ ] **JIRA Test cases created and linked to story** (REQUIRED!)
 - [ ] Tests pass locally on Chrome, Firefox, and Edge
 - [ ] No Thread.Sleep - only explicit waits
 - [ ] Page objects follow POM pattern
