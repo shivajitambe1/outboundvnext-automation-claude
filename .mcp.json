@@ -10,42 +10,40 @@
     },
     "atlassian": {
             "type": "stdio",
-            "command": "docker",
+            "command": "uvx",
             "args": [
-                "run",
-                "-i",
-                "--rm",
-                "-e", "CONFLUENCE_URL",
-                "-e", "CONFLUENCE_USERNAME",
-                "-e", "CONFLUENCE_API_TOKEN",
-                "-e", "JIRA_URL",
-                "-e", "JIRA_USERNAME",
-                "-e", "JIRA_API_TOKEN",
-                "ghcr.io/sooperset/mcp-atlassian:latest"
+                "mcp-atlassian"
             ],
             "env": {
                 "CONFLUENCE_URL": "https://nice-ce-cxone-prod.atlassian.net/wiki",
-                "CONFLUENCE_USERNAME": "james.penman@niceincontact.com",
+                "CONFLUENCE_USERNAME": "shivaji.tambe@nice.com",
                 "CONFLUENCE_API_TOKEN": "${JIRA_API_TOKEN}",
                 "JIRA_URL": "https://nice-ce-cxone-prod.atlassian.net",
-                "JIRA_USERNAME": "james.penman@niceincontact.com",
+                "JIRA_USERNAME": "shivaji.tambe@nice.com",
                 "JIRA_API_TOKEN": "${JIRA_API_TOKEN}"
             }
     },
-    "sonarqube": {
+    "agentic-jira": {
       "type": "stdio",
-      "command": "docker",
+      "command": "uv",
       "args": [
         "run",
-        "-i",
-        "--rm",
-        "-e",
-        "SONARQUBE_TOKEN",
-        "-e",
-        "SONARQUBE_ORG",
-        "-e",
-        "SONARQUBE_URL",
-        "mcp/sonarqube"
+        "--with", "fastmcp>=2.0.0,python-dotenv>=1.0.0,requests>=2.31.0,pyyaml>=6.0,boto3>=1.34.0",
+        "--no-project",
+        "C:\\Users\\shivaji.tambe\\source\\outboundvnext-automation-claude\\agentic-platform\\servers\\server.py"
+      ],
+      "env": {
+        "PYTHONPATH": "C:\\Users\\shivaji.tambe\\source\\outboundvnext-automation-claude\\agentic-platform\\servers",
+        "JIRA_URL": "https://nice-ce-cxone-prod.atlassian.net",
+        "JIRA_USER": "shivaji.tambe@nice.com",
+        "JIRA_API_TOKEN": "${JIRA_API_TOKEN}"
+      }
+    },
+    "sonarqube": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "sonarqube-mcp-server"
       ],
       "env": {
         "SONARQUBE_TOKEN": "${SONAR_TOKEN}",

@@ -35,7 +35,13 @@ This repository provides a comprehensive Claude Code setup for Automation-VNext 
 
 ### Already installed?
 
-1. [Create a new task](#creating-a-new-task)
+1. **Start AWS credential refresh** (keep this terminal open for 36 hours of auto-refresh)
+
+   ```shell
+   uv run scripts/claude-bedrock-auth.py
+   ```
+
+2. [Create a new task](#creating-a-new-task)
 
    > Make sure you're at the repo root
 
@@ -43,13 +49,13 @@ This repository provides a comprehensive Claude Code setup for Automation-VNext 
    ./scripts/new-task.sh test-example "Add login page tests"
    ```
 
-2. Change directory to your task
+3. Change directory to your task
 
    ```shell
    cd tasks/test-example
    ```
 
-3. Run Claude
+4. Run Claude
 
    ```shell
    claude
